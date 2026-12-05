@@ -1,0 +1,195 @@
+/* css/components/card.css */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: clamp(0.65rem, 2.2vw, 1.15rem);
+  border-top: 4px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.makkah-card { border-top-color: var(--makkah-accent); }
+.local-card { border-top-color: var(--local-accent); }
+
+.local-badges-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-badge {
+  display: inline-block;
+  font-size: clamp(0.62rem, 1.9vw, 0.72rem);
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.4rem;
+}
+
+.local-badges-row .card-badge {
+  margin-bottom: 0;
+}
+
+.makkah-card .card-badge { color: #fbbf24; }
+.local-card .card-badge { color: #34d399; }
+
+.method-badge {
+  font-size: clamp(0.58rem, 1.7vw, 0.68rem);
+  font-weight: 600;
+  padding: 0.18rem 0.4rem;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+.card h2 {
+  font-size: clamp(0.78rem, 2.4vw, 1.02rem);
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clock {
+  font-size: clamp(1.25rem, 5.2vw, 2.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 0.35rem 0;
+  letter-spacing: 0.3px;
+}
+
+.date-block {
+  background: var(--sub-bg);
+  border-radius: 8px;
+  padding: clamp(0.45rem, 1.8vw, 0.65rem);
+  margin-bottom: 0.55rem;
+  border-left: 3px solid var(--border-color);
+}
+
+.makkah-card .date-block { border-left-color: var(--makkah-accent); }
+.local-card .date-block { border-left-color: var(--local-accent); }
+
+.day-ampm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
+}
+
+.day-label {
+  font-weight: 700;
+  font-size: clamp(0.75rem, 2.2vw, 0.92rem);
+  color: var(--text-main);
+}
+
+.ampm-clock {
+  font-size: clamp(0.65rem, 1.9vw, 0.78rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+}
+
+.combined-date {
+  font-size: clamp(0.66rem, 2vw, 0.85rem);
+  font-weight: 600;
+  color: #fbbf24;
+  line-height: 1.35;
+}
+
+.hijri-full {
+  font-size: clamp(0.66rem, 2vw, 0.85rem);
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  line-height: 1.35;
+}
+
+.status-pill {
+  font-size: clamp(0.62rem, 1.8vw, 0.74rem);
+  padding: 0.32rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.24);
+  color: var(--text-muted);
+  margin-top: auto;
+  line-height: 1.3;
+}
+
+/* -------------------- Panel Waktu Solat Sebaris di Bawah -------------------- */
+.prayer-strip-panel {
+  margin-top: clamp(0.65rem, 2vw, 1rem);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--local-accent);
+  border-radius: 12px;
+  padding: clamp(0.7rem, 2vw, 1rem);
+}
+
+.prayer-strip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.prayer-strip-loc {
+  color: var(--local-accent);
+  font-size: 0.76rem;
+}
+
+/* 6 lajur sebaris pada tablet/desktop, 3 lajur kemas pada telefon pintar */
+.prayer-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .prayer-strip-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+.prayer-item {
+  background: var(--sub-bg);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 0.5rem 0.3rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.prayer-item span {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.03em;
+}
+
+.prayer-item strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}

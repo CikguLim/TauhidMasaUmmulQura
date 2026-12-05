@@ -1,0 +1,46 @@
+/* css/layout/grid.css */
+.cards-wrapper {
+  position: relative;
+}
+
+.cards-grid-wrap {
+  position: relative;
+}
+
+.btn-settings-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-settings-icon:hover {
+  background: #334155;
+  border-color: #fbbf24;
+  color: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btn-settings-icon:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+/* 2 lajur sebaris dengan ruang tengah yang mencukupi untuk ikon tetapan */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2.8vw, 1.5rem);
+}

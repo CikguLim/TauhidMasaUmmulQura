@@ -1,0 +1,95 @@
+/* css/base/variables.css */
+:root {
+  --bg-dark: #0f172a;
+  --container-bg: #131c31;
+  --card-bg: #1e293b;
+  --sub-bg: rgba(15, 23, 42, 0.55);
+  --makkah-accent: #d97706;
+  --local-accent: #10b981;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --input-bg: #0f172a;
+}
+
+/* Tema Terang (Light Mode) */
+[data-theme="light"] {
+  --bg-dark: #e2e8f0;
+  --container-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --sub-bg: #f1f5f9;
+  --makkah-accent: #b45309;
+  --local-accent: #059669;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --input-bg: #ffffff;
+}
+
+[data-theme="light"] .day-label,
+[data-theme="light"] .widget-header h1,
+[data-theme="light"] .clock,
+[data-theme="light"] .prayer-item strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] .combined-date {
+  color: #b45309;
+}
+
+[data-theme="light"] .ampm-clock {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+}
+
+[data-theme="light"] .date-block,
+[data-theme="light"] .prayer-item,
+[data-theme="light"] .status-pill {
+  background: var(--sub-bg);
+}
+
+[data-theme="light"] .btn-settings-icon,
+[data-theme="light"] .btn-lang,
+[data-theme="light"] .btn-default-loc,
+[data-theme="light"] .search-bar input,
+[data-theme="light"] .suggestions-list {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .suggestion-item {
+  color: #0f172a;
+}
+
+[data-theme="light"] .suggestion-item:hover {
+  background: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: max(0.75rem, env(safe-area-inset-top))
+           max(0.75rem, env(safe-area-inset-right))
+           max(0.75rem, env(safe-area-inset-bottom))
+           max(0.75rem, env(safe-area-inset-left));
+}
