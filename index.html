@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tauhid Masa Ummul Qura</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+      // Pengesan Ralat Global (Memaparkan terus nama fail & baris jika ada bug)
+      window.onerror = function (msg, url, lineNo) {
+          const fileName = url ? url.split('/').pop() : 'Skrip Dalaman';
+          const errBox = document.createElement('div');
+          errBox.style.cssText = 'position:fixed;bottom:10px;left:10px;right:10px;background:#991b1b;color:#fff;padding:10px 15px;border-radius:8px;z-index:99999;font-family:monospace;font-size:13px;border:2px solid #f87171;';
+          errBox.innerHTML = '⚠️ <b>RALAT SISTEM:</b> ' + msg + ' | <b>Fail:</b> ' + fileName + ' (Baris ' + lineNo + ')';
+          document.body.appendChild(errBox);
+          return false;
+      };
+  </script>
+</head>
+<body>
+  <div class="widget-container">
+    <header class="widget-header">
+      <div class="top-bar">
+        <span class="brand-tag">UMMUL QURA (+0)</span>
+        <div class="top-actions">
+          <button id="btn-open-info" class="btn-lang" title="Informasi Sistem / System Info" aria-label="Info">ⓘ</button>
+          <button id="btn-theme-toggle" class="btn-lang" title="Tukar Tema / Switch Theme" aria-label="Tema">🌙</button>
+          <button id="btn-lang-toggle" class="btn-lang" title="Tukar Bahasa / Switch Language">
+            <span id="lang-label">MY / EN</span>
+          </button>
+        </div>
+      </div>
+      <h1 id="ui-title">Tauhid Masa Ummul Qura</h1>
+      <p class="subtitle" id="ui-subtitle">Putaran Tawaf Linear (+0 hingga -23) &bull; Hari Baru Pada Maghrib</p>
+    </header>
+
+    <div class="cards-wrapper">
+      <!-- Ikon Setting tepat di tengah-tengah antara dua kotak masa -->
+      <button id="btn-open-settings" class="btn-settings-icon" title="Tetapan / Settings" aria-label="Tetapan">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- 2 Kotak Masa Sentiasa Sebaris (Termasuk Telefon Pintar) -->
+      <div class="cards-grid">
+        <!-- Kad 1: Pusat Ummul Qura (Makkah +0) -->
+        <section class="card makkah-card">
+          <div class="card-badge" id="makkah-badge">PUSAT (+0)</div>
+          <h2 id="makkah-title">Makkah Al-Mukarramah</h2>
+          <div class="clock" id="makkah-clock">--:--:--</div>
+          
+          <div class="date-block">
+            <div class="day-ampm-row">
+              <span class="day-label" id="makkah-day">--</span>
+              <span class="ampm-clock" id="makkah-clock-ampm">--:--:-- am</span>
+            </div>
+            <div class="date-row hijri-full" id="makkah-hijri-full">--</div>
+            <div class="date-row combined-date" id="makkah-combined-date">--/--/---- H | --/--/---- M</div>
+          </div>
+
+          <div class="status-pill" id="makkah-status">--</div>
+        </section>
+
+        <!-- Kad 2: Lokasi Semasa Setempat -->
+        <section class="card local-card">
+          <div class="local-badges-row">
+            <span class="card-badge" id="local-zone-badge">ZON: --</span>
+            <span class="method-badge" id="local-method-badge">SINGAPORE</span>
+          </div>
+          <h2 id="local-title">Kuantan, Pahang, Malaysia</h2>
+          <div class="clock" id="local-clock">--:--:--</div>
+
+          <div class="date-block">
+            <div class="day-ampm-row">
+              <span class="day-label" id="local-day">--</span>
+              <span class="ampm-clock" id="local-clock-ampm">--:--:-- am</span>
+            </div>
+            <div class="date-row hijri-full" id="local-hijri-full">--</div>
+            <div class="date-row combined-date" id="local-combined-date">--/--/---- H | --/--/---- M</div>
+          </div>
+
+          <div class="status-pill" id="local-status">--</div>
+        </section>
+      </div>
+
+      <!-- Panel Waktu Solat Sebaris Khusus Lokasi Semasa di Bawah -->
+      <section class="prayer-strip-panel">
+        <div class="prayer-strip-header">
+          <span id="prayer-panel-title">Waktu Solat Lokasi Semasa</span>
+          <span class="prayer-strip-loc" id="prayer-panel-loc">Kuantan, Pahang, Malaysia</span>
+        </div>
+        <div class="prayer-strip-grid" id="local-prayers"></div>
+      </section>
+    </div>
+
+    <!-- Footer dengan Carian Bandar Global, Autocomplete, GPS & Lalai -->
+    <footer class="widget-footer">
+      <div class="search-wrapper">
+        <form id="city-search-form" class="search-bar">
+          <input type="text" id="city-search-input" placeholder="Cari bandar (cth: Dubai, Tokyo, London)..." autocomplete="off">
+          <button type="submit" id="btn-search-city" class="btn-search">Cari</button>
+          <button type="button" id="btn-detect-location" class="btn-refresh" title="Kesan GPS Semasa">GPS</button>
+          <button type="button" id="btn-default-location" class="btn-default-loc" title="Kembali ke Lokasi Lalai">Lalai</button>
+        </form>
+        <ul id="city-suggestions" class="suggestions-list hidden"></ul>
+      </div>
+      <div class="footer-meta">
+        <span id="coords-display">Koordinat: 3.8077°, 103.3260°</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Popup Overlay Informasi Sistem Tauhid Masa -->
+  <div id="info-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="info-modal-title">Prinsip Tauhid Masa Ummul Qura</h3>
+        <button id="btn-close-info" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-body info-content" id="info-modal-body"></div>
+
+      <div class="modal-footer">
+        <button id="btn-done-info" class="btn-primary" style="margin-left: auto;">Faham</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Overlay Tetapan (Auto-Save + Pratonton Hijri & Jam Solat) -->
+  <div id="settings-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Tetapan Laras Masa & Solat</h3>
+          <small id="autosave-indicator" class="autosave-text">Auto-simpan aktif</small>
+        </div>
+        <button id="btn-close-settings" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Laras Tarikh Hijri + Pratonton Tarikh Semasa Hijri -->
+        <div class="setting-group">
+          <div class="setting-label-row">
+            <label id="label-hijri-adj">Laras Tarikh Hijri (Hari)</label>
+            <span class="live-preview-pill" id="preview-hijri-date">--/--/---- H</span>
+          </div>
+          <div class="stepper-control full-width">
+            <button type="button" class="btn-step" data-type="hijri" data-step="-1" aria-label="Kurang">&minus;</button>
+            <span id="val-hijri-adjust" class="step-display">0</span>
+            <button type="button" class="btn-step" data-type="hijri" data-step="1" aria-label="Tambah">+</button>
+          </div>
+        </div>
+
+        <!-- Laras Waktu Solat Setempat + Pratonton Jam Waktu Solat -->
+        <div class="setting-group">
+          <label id="label-prayer-adj">Laras Waktu Solat Setempat (Minit)</label>
+          <div class="tune-grid" id="tune-controls-container"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-reset-settings" class="btn-secondary">Set Semula (0)</button>
+        <button id="btn-done-settings" class="btn-primary">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enjin Teras -->
+  <script src="js/engine/config.js"></script>
+  <script src="js/engine/math-astro.js"></script>
+  <script src="js/engine/tawaf-time.js"></script>
+  <script src="js/engine/praytime-uq.js"></script>
+  <script src="js/engine/geo-locator.js"></script>
+
+  <!-- Modul Antaramuka (UI) -->
+  <script src="js/ui/storage.js"></script>
+  <script src="js/ui/renderer.js"></script>
+  <script src="js/ui/settings-modal.js"></script>
+  <script src="js/ui/location-ui.js"></script>
+
+  <!-- Pengawal Utama -->
+  <script src="js/app.js"></script>
+</body>
+</html>
