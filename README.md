@@ -2,7 +2,7 @@
 
 [![MIT License][license-image]][license] [![NPM version][npm-version-image]][npm-url]
 
-A Html, JavaScript and css library for calculating tauhid masa.
+A html, JavaScript and css library for calculating tauhid masa.
 
 ## Live Demo ##
 
